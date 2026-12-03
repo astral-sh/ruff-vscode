@@ -9,7 +9,7 @@
   schedule: ["before 4am on Monday"],
   semanticCommits: "disabled",
   separateMajorMinor: false,
-  enabledManagers: ["github-actions", "npm", "custom.regex"],
+  enabledManagers: ["github-actions", "npm"],
   packageRules: [
     // Pin GitHub Actions to immutable SHAs.
     {
