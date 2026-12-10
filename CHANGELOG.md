@@ -2,6 +2,12 @@
 
 See [here](https://github.com/astral-sh/ruff/releases) for the Ruff release notes.
 
+## 2026.100.0
+
+This release upgrades the bundled Ruff version to `v0.17.7`.
+
+**Full Changelog**: https://github.com/astral-sh/ruff-vscode/compare/2026.98.0...2026.100.0
+
 ## 2026.98.0
 
 This release upgrades the bundled Ruff version to `v0.17.6`.
