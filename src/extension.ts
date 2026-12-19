@@ -27,6 +27,7 @@ import {
 } from "./common/vscodeapi";
 import { getProjectRoot } from "./common/utilities";
 import {
+  reviewChangedLines,
   executeAutofix,
   executeFormat,
   executeOrganizeImports,
@@ -246,6 +247,7 @@ export async function activate(context: vscode.ExtensionContext): Promise<void> 
     registerCommand(`${serverId}.restart`, async () => {
       await requestRestart();
     }),
+    registerCommand(`${serverId}.reviewChangedLines`, reviewChangedLines),
     registerCommand(`${serverId}.executeAutofix`, async () => {
       if (serverState != null) {
         await executeAutofix(serverState.client, serverId);

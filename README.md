@@ -339,6 +339,8 @@ Refer to the [migration guide](https://docs.astral.sh/ruff/editors/migration/) f
 | Ruff: Show client logs              | Open the Ruff output channel                      |
 | Ruff: Show server logs              | Open the Ruff Language Server output channel      |
 
+Run **Ruff: Review Changed Lines** on a saved, tracked Python file to browse Ruff diagnostics that start on lines added or modified since HEAD. Search by rule code or message and select a result to reveal it. This uses VS Code's built-in Git extension and leaves lint settings and files unchanged.
+
 ## Troubleshooting
 
 If you encounter any issues with the extension or the language server, please refer to the

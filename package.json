@@ -354,6 +354,12 @@
     },
     "commands": [
       {
+        "title": "Review Changed Lines",
+        "category": "Ruff",
+        "command": "ruff.reviewChangedLines",
+        "enablement": "editorLangId == python && resourceScheme == file"
+      },
+      {
         "title": "Fix all auto-fixable problems",
         "category": "Ruff",
         "command": "ruff.executeAutofix"
@@ -391,6 +397,7 @@
     ]
   },
   "dependencies": {
+    "@mattbusel/throng-review": "https://github.com/Mattbusel/throng/releases/download/review-npm-v0.2.0/mattbusel-throng-review-0.2.0.tgz",
     "@vscode/python-extension": "^1.0.5",
     "fs-extra": "^11.3.0",
     "vscode-languageclient": "^11.0.0",

@@ -1,6 +1,52 @@
 import * as vscode from "vscode";
 import { ExecuteCommandRequest, LanguageClient } from "vscode-languageclient/node";
 
+import { changedViolations } from "./changedViolations";
+
+interface GitExtension {
+  getAPI(version: 1): {
+    getRepository(uri: vscode.Uri): { diffWithHEAD(path: string): Promise<string> } | null;
+  };
+}
+
+export async function reviewChangedLines() {
+  const editor = vscode.window.activeTextEditor;
+  if (!editor) return;
+  const { document } = editor;
+  const { uri, version } = document;
+  if (document.isDirty || uri.scheme !== "file") {
+    void vscode.window.showInformationMessage("Save a Python file before reviewing changed lines.");
+    return;
+  }
+  try {
+    const git = await vscode.extensions.getExtension<GitExtension>("vscode.git")?.activate();
+    const repo = git?.getAPI(1).getRepository(uri);
+    if (!repo) {
+      void vscode.window.showInformationMessage(
+        "Open a file in a Git repository to review changed lines.",
+      );
+      return;
+    }
+    const patch = await repo.diffWithHEAD(uri.fsPath);
+    if (editor !== vscode.window.activeTextEditor || document.version !== version) return;
+    const results = changedViolations(patch, vscode.languages.getDiagnostics(uri));
+    if (!results.length) {
+      void vscode.window.showInformationMessage("No current Ruff diagnostics on changed lines.");
+      return;
+    }
+    const selected = await vscode.window.showQuickPick(results, {
+      placeHolder: "Review Ruff diagnostics on changed lines",
+      matchOnDescription: true,
+    });
+    if (!selected || editor !== vscode.window.activeTextEditor || document.version !== version)
+      return;
+    editor.selection = new vscode.Selection(selected.range.start, selected.range.end);
+    editor.revealRange(selected.range);
+  } catch {
+    void vscode.window.showWarningMessage("Ruff could not compare the saved file with Git HEAD.");
+  }
+}
+
 const ISSUE_TRACKER = "https://github.com/astral-sh/ruff/issues";
 
 export async function executeAutofix(lsClient: LanguageClient, serverId: string) {
