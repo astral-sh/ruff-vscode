@@ -130,7 +130,7 @@ jobs:
 
       - name: Create manual release PR
         if: steps.plan.outputs.version != '' && inputs.auto-promote == false
-        uses: astral-sh/github-actions/create-release-pr@67dc9ee1ddc113eccd8116e7b949fb6cdcd89889 # 2026.11.16.0
+        uses: astral-sh/github-actions/create-release-pr@7bbc49eb2b2fb43532bb65b0bc4d74bb073ba10c # 2026.12.21.0
         with:
           version: ${{ steps.plan.outputs.version }}
           token: ${{ steps.token.outputs.token }}
